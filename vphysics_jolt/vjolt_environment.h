@@ -23,17 +23,17 @@ public:
 	using CUtlBuffer::CUtlBuffer;
 
 	// StreamIn
-	void ReadBytes( void* outData, size_t inNumBytes ) override
+	void ReadBytes(void *outData, size_t inNumBytes) override
 	{
-		Get( outData, static_cast<int>( inNumBytes ) );
+		Get(outData, static_cast<int>(inNumBytes));
 	}
 
 	bool IsEOF() const override { return false; }
 
 	// StreamOut
-	void WriteBytes( const void* inData, size_t inNumBytes )
+	void WriteBytes(const void *inData, size_t inNumBytes)
 	{
-		Put( inData, static_cast<int>( inNumBytes ) );
+		Put(inData, static_cast<int>(inNumBytes));
 	}
 
 	// Both
@@ -46,96 +46,96 @@ public:
 	JoltPhysicsEnvironment();
 	~JoltPhysicsEnvironment() override;
 
-	void SetDebugOverlay( CreateInterfaceFn debugOverlayFactory ) override;
-	IVPhysicsDebugOverlay* GetDebugOverlay( void ) override;
+	void SetDebugOverlay(CreateInterfaceFn debugOverlayFactory) override;
+	IVPhysicsDebugOverlay *GetDebugOverlay(void) override;
 
-	void SetGravity( const Vector& gravityVector ) override;
-	void GetGravity( Vector* pGravityVector ) const override;
+	void SetGravity(const Vector &gravityVector) override;
+	void GetGravity(Vector *pGravityVector) const override;
 
-	void SetAirDensity( float density ) override;
+	void SetAirDensity(float density) override;
 	float GetAirDensity() const override;
 
-	IPhysicsObject* CreatePolyObject( const CPhysCollide* pCollisionModel, int materialIndex, const Vector& position, const QAngle& angles, objectparams_t* pParams ) override;
-	IPhysicsObject* CreatePolyObjectStatic( const CPhysCollide* pCollisionModel, int materialIndex, const Vector& position, const QAngle& angles, objectparams_t* pParams ) override;
-	IPhysicsObject* CreateSphereObject( float radius, int materialIndex, const Vector& position, const QAngle& angles, objectparams_t* pParams, bool isStatic ) override;
-	void DestroyObject( IPhysicsObject* ) override;
+	IPhysicsObject *CreatePolyObject(const CPhysCollide *pCollisionModel, int materialIndex, const Vector &position, const QAngle &angles, objectparams_t *pParams) override;
+	IPhysicsObject *CreatePolyObjectStatic(const CPhysCollide *pCollisionModel, int materialIndex, const Vector &position, const QAngle &angles, objectparams_t *pParams) override;
+	IPhysicsObject *CreateSphereObject(float radius, int materialIndex, const Vector &position, const QAngle &angles, objectparams_t *pParams, bool isStatic) override;
+	void DestroyObject(IPhysicsObject *) override;
 
-	IPhysicsFluidController* CreateFluidController( IPhysicsObject* pFluidObject, fluidparams_t* pParams ) override;
-	void DestroyFluidController( IPhysicsFluidController* ) override;
+	IPhysicsFluidController *CreateFluidController(IPhysicsObject *pFluidObject, fluidparams_t *pParams) override;
+	void DestroyFluidController(IPhysicsFluidController *) override;
 
-	IPhysicsSpring* CreateSpring( IPhysicsObject* pObjectStart, IPhysicsObject* pObjectEnd, springparams_t* pParams ) override;
-	void DestroySpring( IPhysicsSpring* ) override;
+	IPhysicsSpring *CreateSpring(IPhysicsObject *pObjectStart, IPhysicsObject *pObjectEnd, springparams_t *pParams) override;
+	void DestroySpring(IPhysicsSpring *) override;
 
-	IPhysicsConstraint* CreateRagdollConstraint( IPhysicsObject* pReferenceObject, IPhysicsObject* pAttachedObject, IPhysicsConstraintGroup* pGroup, const constraint_ragdollparams_t& ragdoll ) override;
-	IPhysicsConstraint* CreateHingeConstraint( IPhysicsObject* pReferenceObject, IPhysicsObject* pAttachedObject, IPhysicsConstraintGroup* pGroup, const constraint_hingeparams_t& hinge ) override;
-	IPhysicsConstraint* CreateFixedConstraint( IPhysicsObject* pReferenceObject, IPhysicsObject* pAttachedObject, IPhysicsConstraintGroup* pGroup, const constraint_fixedparams_t& fixed ) override;
-	IPhysicsConstraint* CreateSlidingConstraint( IPhysicsObject* pReferenceObject, IPhysicsObject* pAttachedObject, IPhysicsConstraintGroup* pGroup, const constraint_slidingparams_t& sliding ) override;
-	IPhysicsConstraint* CreateBallsocketConstraint( IPhysicsObject* pReferenceObject, IPhysicsObject* pAttachedObject, IPhysicsConstraintGroup* pGroup, const constraint_ballsocketparams_t& ballsocket ) override;
-	IPhysicsConstraint* CreatePulleyConstraint( IPhysicsObject* pReferenceObject, IPhysicsObject* pAttachedObject, IPhysicsConstraintGroup* pGroup, const constraint_pulleyparams_t& pulley ) override;
-	IPhysicsConstraint* CreateLengthConstraint( IPhysicsObject* pReferenceObject, IPhysicsObject* pAttachedObject, IPhysicsConstraintGroup* pGroup, const constraint_lengthparams_t& length ) override;
+	IPhysicsConstraint *CreateRagdollConstraint(IPhysicsObject *pReferenceObject, IPhysicsObject *pAttachedObject, IPhysicsConstraintGroup *pGroup, const constraint_ragdollparams_t &ragdoll) override;
+	IPhysicsConstraint *CreateHingeConstraint(IPhysicsObject *pReferenceObject, IPhysicsObject *pAttachedObject, IPhysicsConstraintGroup *pGroup, const constraint_hingeparams_t &hinge) override;
+	IPhysicsConstraint *CreateFixedConstraint(IPhysicsObject *pReferenceObject, IPhysicsObject *pAttachedObject, IPhysicsConstraintGroup *pGroup, const constraint_fixedparams_t &fixed) override;
+	IPhysicsConstraint *CreateSlidingConstraint(IPhysicsObject *pReferenceObject, IPhysicsObject *pAttachedObject, IPhysicsConstraintGroup *pGroup, const constraint_slidingparams_t &sliding) override;
+	IPhysicsConstraint *CreateBallsocketConstraint(IPhysicsObject *pReferenceObject, IPhysicsObject *pAttachedObject, IPhysicsConstraintGroup *pGroup, const constraint_ballsocketparams_t &ballsocket) override;
+	IPhysicsConstraint *CreatePulleyConstraint(IPhysicsObject *pReferenceObject, IPhysicsObject *pAttachedObject, IPhysicsConstraintGroup *pGroup, const constraint_pulleyparams_t &pulley) override;
+	IPhysicsConstraint *CreateLengthConstraint(IPhysicsObject *pReferenceObject, IPhysicsObject *pAttachedObject, IPhysicsConstraintGroup *pGroup, const constraint_lengthparams_t &length) override;
 
-	void DestroyConstraint( IPhysicsConstraint* ) override;
+	void DestroyConstraint(IPhysicsConstraint *) override;
 
-	IPhysicsConstraintGroup* CreateConstraintGroup( const constraint_groupparams_t& groupParams ) override;
-	void DestroyConstraintGroup( IPhysicsConstraintGroup* pGroup ) override;
+	IPhysicsConstraintGroup *CreateConstraintGroup(const constraint_groupparams_t &groupParams) override;
+	void DestroyConstraintGroup(IPhysicsConstraintGroup *pGroup) override;
 
-	IPhysicsShadowController* CreateShadowController( IPhysicsObject* pObject, bool allowTranslation, bool allowRotation ) override;
-	void DestroyShadowController( IPhysicsShadowController* ) override;
+	IPhysicsShadowController *CreateShadowController(IPhysicsObject *pObject, bool allowTranslation, bool allowRotation) override;
+	void DestroyShadowController(IPhysicsShadowController *) override;
 
-	IPhysicsPlayerController* CreatePlayerController( IPhysicsObject* pObject ) override;
-	void DestroyPlayerController( IPhysicsPlayerController* ) override;
+	IPhysicsPlayerController *CreatePlayerController(IPhysicsObject *pObject) override;
+	void DestroyPlayerController(IPhysicsPlayerController *) override;
 
-	IPhysicsMotionController* CreateMotionController( IMotionEvent* pHandler ) override;
-	void DestroyMotionController( IPhysicsMotionController* pController ) override;
+	IPhysicsMotionController *CreateMotionController(IMotionEvent *pHandler) override;
+	void DestroyMotionController(IPhysicsMotionController *pController) override;
 
-	IPhysicsVehicleController* CreateVehicleController( IPhysicsObject* pVehicleBodyObject, const vehicleparams_t& params, unsigned int nVehicleType, IPhysicsGameTrace* pGameTrace ) override;
-	void DestroyVehicleController( IPhysicsVehicleController* ) override;
+	IPhysicsVehicleController *CreateVehicleController(IPhysicsObject *pVehicleBodyObject, const vehicleparams_t &params, unsigned int nVehicleType, IPhysicsGameTrace *pGameTrace) override;
+	void DestroyVehicleController(IPhysicsVehicleController *) override;
 
-	void SetCollisionSolver( IPhysicsCollisionSolver* pSolver ) override;
+	void SetCollisionSolver(IPhysicsCollisionSolver *pSolver) override;
 
-	void Simulate( float deltaTime ) override;
+	void Simulate(float deltaTime) override;
 	bool IsInSimulation() const override;
 
 	float GetSimulationTimestep() const override;
-	void SetSimulationTimestep( float timestep ) override;
+	void SetSimulationTimestep(float timestep) override;
 
 	float GetSimulationTime() const override;
 	void ResetSimulationClock() override;
 	float GetNextFrameTime() const override;
 
-	void SetCollisionEventHandler( IPhysicsCollisionEvent* pCollisionEvents ) override;
-	void SetObjectEventHandler( IPhysicsObjectEvent* pObjectEvents ) override;
-	virtual void SetConstraintEventHandler( IPhysicsConstraintEvent* pConstraintEvents ) override;
+	void SetCollisionEventHandler(IPhysicsCollisionEvent *pCollisionEvents) override;
+	void SetObjectEventHandler(IPhysicsObjectEvent *pObjectEvents) override;
+	virtual void SetConstraintEventHandler(IPhysicsConstraintEvent *pConstraintEvents) override;
 
-	void SetQuickDelete( bool bQuick ) override;
+	void SetQuickDelete(bool bQuick) override;
 
 	int GetActiveObjectCount() const override;
-	void GetActiveObjects( IPhysicsObject** pOutputObjectList ) const override;
-	const IPhysicsObject** GetObjectList( int* pOutputObjectCount ) const override;
-	bool TransferObject( IPhysicsObject* pObject, IPhysicsEnvironment* pDestinationEnvironment ) override;
+	void GetActiveObjects(IPhysicsObject **pOutputObjectList) const override;
+	const IPhysicsObject **GetObjectList(int *pOutputObjectCount) const override;
+	bool TransferObject(IPhysicsObject *pObject, IPhysicsEnvironment *pDestinationEnvironment) override;
 
 	void CleanupDeleteList() override;
-	void EnableDeleteQueue( bool enable ) override;
+	void EnableDeleteQueue(bool enable) override;
 
-#if defined( GAME_GMOD_64X )
-	void PreSave( const physprerestoreparams_t &params ) override;
+#if defined(GAME_GMOD_64X)
+	void PreSave(const physprerestoreparams_t &params) override;
 #endif
-	bool Save( const physsaveparams_t& params ) override;
-#if defined( GAME_GMOD_64X )
+	bool Save(const physsaveparams_t &params) override;
+#if defined(GAME_GMOD_64X)
 	void PostSave() override;
 #endif
-	void PreRestore( const physprerestoreparams_t& params ) override;
-	bool Restore( const physrestoreparams_t& params ) override;
+	void PreRestore(const physprerestoreparams_t &params) override;
+	bool Restore(const physrestoreparams_t &params) override;
 	void PostRestore() override;
 
-	bool IsCollisionModelUsed( CPhysCollide* pCollide ) const override;
+	bool IsCollisionModelUsed(CPhysCollide *pCollide) const override;
 
-	void TraceRay( const Ray_t& ray, unsigned int fMask, IPhysicsTraceFilter* pTraceFilter, trace_t* pTrace ) override;
-	void SweepCollideable( const CPhysCollide* pCollide, const Vector& vecAbsStart, const Vector& vecAbsEnd,
-		const QAngle& vecAngles, unsigned int fMask, IPhysicsTraceFilter* pTraceFilter, trace_t* pTrace ) override;
+	void TraceRay(const Ray_t &ray, unsigned int fMask, IPhysicsTraceFilter *pTraceFilter, trace_t *pTrace) override;
+	void SweepCollideable(const CPhysCollide *pCollide, const Vector &vecAbsStart, const Vector &vecAbsEnd,
+												const QAngle &vecAngles, unsigned int fMask, IPhysicsTraceFilter *pTraceFilter, trace_t *pTrace) override;
 
-	void GetPerformanceSettings( physics_performanceparams_t* pOutput ) const override;
-	void SetPerformanceSettings( const physics_performanceparams_t* pSettings ) override;
+	void GetPerformanceSettings(physics_performanceparams_t *pOutput) const override;
+	void SetPerformanceSettings(const physics_performanceparams_t *pSettings) override;
 
 	// physics params related
 	inline float MaxVelocity() const;
@@ -148,72 +148,71 @@ public:
 	inline float MinFrictionMass() const;
 	inline float MaxFrictionMass() const;
 
-	void ReadStats( physics_stats_t* pOutput ) override;
+	void ReadStats(physics_stats_t *pOutput) override;
 	void ClearStats() override;
 
-	unsigned int GetObjectSerializeSize( IPhysicsObject* pObject ) const override;
-	void SerializeObjectToBuffer( IPhysicsObject* pObject, unsigned char* pBuffer, unsigned int bufferSize ) override;
-	IPhysicsObject* UnserializeObjectFromBuffer( void* pGameData, unsigned char* pBuffer, unsigned int bufferSize, bool enableCollisions ) override;
+	unsigned int GetObjectSerializeSize(IPhysicsObject *pObject) const override;
+	void SerializeObjectToBuffer(IPhysicsObject *pObject, unsigned char *pBuffer, unsigned int bufferSize) override;
+	IPhysicsObject *UnserializeObjectFromBuffer(void *pGameData, unsigned char *pBuffer, unsigned int bufferSize, bool enableCollisions) override;
 
-	void EnableConstraintNotify( bool bEnable ) override;
+	void EnableConstraintNotify(bool bEnable) override;
 	void DebugCheckContacts() override;
 
-	void SetAlternateGravity( const Vector& gravityVector ) override_asw;
-	void GetAlternateGravity( Vector* pGravityVector ) const override_asw;
+	void SetAlternateGravity(const Vector &gravityVector) override_asw;
+	void GetAlternateGravity(Vector *pGravityVector) const override_asw;
 
-	float GetDeltaFrameTime( int maxTicks ) const override_asw;
-	void ForceObjectsToSleep( IPhysicsObject** pList, int listCount ) override_asw;
+	float GetDeltaFrameTime(int maxTicks) const override_asw;
+	void ForceObjectsToSleep(IPhysicsObject **pList, int listCount) override_asw;
 
-	void SetPredicted( bool bPredicted ) override_portal2;
+	void SetPredicted(bool bPredicted) override_portal2;
 	bool IsPredicted() override_portal2;
-	void SetPredictionCommandNum( int iCommandNum ) override_portal2;
+	void SetPredictionCommandNum(int iCommandNum) override_portal2;
 	int GetPredictionCommandNum() override_portal2;
-	void DoneReferencingPreviousCommands( int iCommandNum ) override_portal2;
+	void DoneReferencingPreviousCommands(int iCommandNum) override_portal2;
 	void RestorePredictedSimulation() override_portal2;
 
-	void DestroyCollideOnDeadObjectFlush( CPhysCollide* ) override_portal2;
+	void DestroyCollideOnDeadObjectFlush(CPhysCollide *) override_portal2;
 
 #if GAME_GMOD
-	void SetGModObjectEventHandler( IGModPhysicsObjectEvent *pGModObjectEvent ) override;
+	void SetGModObjectEventHandler(IGModPhysicsObjectEvent *pGModObjectEvent) override;
 #endif
 
 public:
-	JPH::PhysicsSystem* GetPhysicsSystem() { return &m_PhysicsSystem; }
+	JPH::PhysicsSystem *GetPhysicsSystem() { return &m_PhysicsSystem; }
 
-	JoltPhysicsDragController* GetDragController() { return m_pDragController; }
+	JoltPhysicsDragController *GetDragController() { return m_pDragController; }
 
-	void ObjectTransferHandOver( JoltPhysicsObject* pObject );
+	void ObjectTransferHandOver(JoltPhysicsObject *pObject);
 
-	JoltPhysicsContactListener* GetContactListener() { return &m_ContactListener; }
+	JoltPhysicsContactListener *GetContactListener() { return &m_ContactListener; }
 
-	IPhysicsConstraintEvent* GetConstraintEvents() { return m_pConstraintListener; }
+	IPhysicsConstraintEvent *GetConstraintEvents() { return m_pConstraintListener; }
 
-	IPhysicsObjectEvent* GetObjectEvents() { return m_pObjectEvents; }
+	IPhysicsObjectEvent *GetObjectEvents() { return m_pObjectEvents; }
 
 #if GAME_GMOD
-	IGModPhysicsObjectEvent* GetGModObjectEvents() { return m_pGModObjectEvents; }
+	IGModPhysicsObjectEvent *GetGModObjectEvents() { return m_pGModObjectEvents; }
 #endif
 
-	void NotifyConstraintDisabled( JoltPhysicsConstraint* pConstraint );
+	void NotifyConstraintDisabled(JoltPhysicsConstraint *pConstraint);
 
-	void RegisterConstraint( JoltPhysicsConstraint *pConstraint );
-	void UnregisterConstraint( JoltPhysicsConstraint *pConstraint );
+	void RegisterConstraint(JoltPhysicsConstraint *pConstraint);
+	void UnregisterConstraint(JoltPhysicsConstraint *pConstraint);
 
-	void AddDirtyStaticBody( const JPH::BodyID &id );
-	void RemoveDirtyStaticBody( const JPH::BodyID &id );
+	void AddDirtyStaticBody(const JPH::BodyID &id);
+	void RemoveDirtyStaticBody(const JPH::BodyID &id);
 
 private:
-
-	void RemoveBodyAndDeleteObject( JoltPhysicsObject* pObject );
-	void DeleteDeadObjects();
-
-	template <typename T>
-	void AddPhysicsSaveRestorePointer( uintp oldPtr, T* newPtr );
+	void RemoveBodyAndDeleteObject(JoltPhysicsObject *pObject);
+	void DeleteDeadObjects(bool delBodies = false);
 
 	template <typename T>
-	T* LookupPhysicsSaveRestorePointer( uintp oldPtr );
+	void AddPhysicsSaveRestorePointer(uintp oldPtr, T *newPtr);
 
-	void HandleDebugDumpingEnvironment( void* pReturnAddress );
+	template <typename T>
+	T *LookupPhysicsSaveRestorePointer(uintp oldPtr);
+
+	void HandleDebugDumpingEnvironment(void *pReturnAddress);
 
 	bool m_bSimulating = false;
 	bool m_bEnableDeleteQueue = false;
@@ -224,7 +223,7 @@ private:
 	float m_flStepTime = 1.0f / 60.0f;
 
 	// Owned. Also stored in m_pPhysicsControllers so OnPreSimulate is called.
-	JoltPhysicsDragController* m_pDragController = nullptr;
+	JoltPhysicsDragController *m_pDragController = nullptr;
 
 	static JoltBroadPhaseLayerInterface s_BroadPhaseLayerInterface;
 	static JoltObjectVsBroadPhaseLayerFilter s_BroadPhaseFilter;
@@ -232,7 +231,7 @@ private:
 
 	// For GetObjectList
 	mutable JPH::BodyIDVector m_CachedBodies;
-	mutable std::vector< const IPhysicsObject * > m_CachedObjects;
+	mutable std::vector<const IPhysicsObject *> m_CachedObjects;
 
 	// For GetActiveObjectCount and GetActiveObjects
 	mutable JPH::BodyIDVector m_CachedActiveBodies;
@@ -247,16 +246,16 @@ private:
 	// updated on the game side.
 	mutable JPH::BodyIDVector m_DirtyStaticBodies;
 
-	std::vector< JoltPhysicsObject * > m_pDeadObjects;
-	std::vector< JoltPhysicsConstraint * > m_pDeadConstraints;
-	std::vector< CPhysCollide * > m_pDeadObjectCollides;
+	std::vector<JoltPhysicsObject *> m_pDeadObjects;
+	std::vector<JoltPhysicsConstraint *> m_pDeadConstraints;
+	std::vector<CPhysCollide *> m_pDeadObjectCollides;
 
 	// All live (non-deleted) constraints, used by the breakable constraint check.
-	std::vector< JoltPhysicsConstraint * > m_pConstraints;
+	std::vector<JoltPhysicsConstraint *> m_pConstraints;
 
-	std::vector< IJoltPhysicsController * > m_pPhysicsControllers;
+	std::vector<IJoltPhysicsController *> m_pPhysicsControllers;
 
-	std::unordered_map< uintp, void * > m_SaveRestorePointerMap;
+	std::unordered_map<uintp, void *> m_SaveRestorePointerMap;
 
 	// The physics system that simulates the world
 	// The debug overlay to render with (if it was ever passed to us)
